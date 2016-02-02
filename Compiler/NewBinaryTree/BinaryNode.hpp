@@ -1,3 +1,6 @@
+
+//TODO: Rewrite Danila's DOTTER!!!
+
 #ifndef BINARYNODE_HPP_INCLUDED
     #define BINARYNODE_HPP_INCLUDED
 
@@ -16,23 +19,26 @@
 
 #define DEBUG_BINARYNODE
 
-#ifdef DEBUG_BINARYNODE
+#if defined (DEBUG_BINARYNODE)
 
+    #define DO(codeDebug, codeTest)  codeDebug
     #define OK_BINARYNODE ok ();
 
-#endif /* DEBUG_BINARYNODE */
+#elif defined (TEST_BINARYNODE)
 
-#ifdef TEST_BINARYNODE
-
+    #define DO(codeDebug, codeTest)  codeTest
     #define OK_BINARYNODE assert (ok ());
 
-#endif /* TEST_BINARYNODE */
+#elif defined (RELEASE_BINARYNODE)
 
-#ifdef RELASE_BINARYNODE
-
+    #define DO(codeDebug, codeTest)
     #define OK_BINARYNODE
 
-#endif /* RELASE_BINARYNODE */
+#else
+
+    #error "Either DEBUG_BINARYNODE or TEST_BINARYNODE or RELEASE_BINARYNODE MUST be defined"
+
+#endif
 
 //}==============================================================================
 
@@ -55,7 +61,7 @@ class BinaryNode
 
     public:
         BinaryNode ();
-        BinaryNode (const Data_T value);
+        BinaryNode (const Data_T& value);
 
         ~BinaryNode ();
 
@@ -96,7 +102,7 @@ BinaryNode <Data_T> :: BinaryNode ():
 //===============================================================================
 
 template <typename Data_T>
-BinaryNode <Data_T> :: BinaryNode (const Data_T value):
+BinaryNode <Data_T> :: BinaryNode (const Data_T& value):
     key_    (value),
     parent_ (nullptr),
     left_   (nullptr),
@@ -185,7 +191,7 @@ BinaryNode <Data_T>& BinaryNode <Data_T> :: insertLeft  ()
 
     if (left_) throw "left_";
 
-    BinaryNode from ();
+    BinaryNode from = BinaryNode ();
 
     OK_BINARYNODE
 
@@ -201,7 +207,7 @@ BinaryNode <Data_T>& BinaryNode <Data_T> :: insertRight ()
 
     if (right_) throw "right_";
 
-    BinaryNode from ();
+    BinaryNode from = BinaryNode ();
 
     OK_BINARYNODE
 
@@ -336,17 +342,8 @@ bool BinaryNode <Data_T> :: ok ()
     {
         if (parent_ -> left_ != this && parent_ -> right_ != this)
         {
-            #ifndef DEBUG_BINARYNODE
-
-                throw "parent_ -> left_ != this && parent_ -> right_ != this";
-
-            #endif /* DEBUG_BINARYNODE */
-
-            #ifndef TEST_BINARYNODE
-
-                return false;
-
-            #endif /* TEST_BINARYNODE */
+            DO ({ throw "parent_ -> left_ != this && parent_ -> right_ != this"; },
+                { return false; })
         }
     }
 
@@ -354,17 +351,8 @@ bool BinaryNode <Data_T> :: ok ()
     {
         if (left_ -> parent_ != this)
         {
-            #ifndef DEBUG_BINARYNODE
-
-                throw "left_ -> parent_ != this";
-
-            #endif /* DEBUG_BINARYNODE */
-
-            #ifndef TEST_BINARYNODE
-
-                return false;
-
-            #endif /* TEST_BINARYNODE */
+            DO ({ throw "left_ -> parent_ != this"; },
+                { return false; })
         }
     }
 
@@ -372,17 +360,8 @@ bool BinaryNode <Data_T> :: ok ()
     {
         if (right_ -> parent_ != this)
         {
-            #ifndef DEBUG_BINARYNODE
-
-                throw "right_ -> parent_ != this";
-
-            #endif /* DEBUG_BINARYNODE */
-
-            #ifndef TEST_BINARYNODE
-
-                return false;
-
-            #endif/* TEST_BINARYNODE */
+            DO ({ throw "right_ -> parent_ != this"; },
+                { return false; })
         }
     }
 
