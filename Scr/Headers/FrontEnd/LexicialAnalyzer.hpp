@@ -222,7 +222,7 @@ void LexicialAnalyzer :: PreProc (Stream <char>& example, Stream <Token>& code)
         value.push_back (symbol);
     }
 
-    std::map <std::string, int>::iterator it = preProc_.find (value);
+    code.push_back ({ preProc_[value], 0, 0 });
 
     if (it != preProc_.end ())
     {
