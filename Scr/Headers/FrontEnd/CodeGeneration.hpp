@@ -9,13 +9,14 @@
 //}==============================================================================
 
 #define FPRINTF writeIndent (write); fprintf
+
 #define BLOCK(comment, code)\
 FPRINTF (write, ";{==========%s\n", comment);\
-addIndent ();\
+addIndent (4);\
 \
     code \
 \
-subIndent ();\
+subIndent (4);\
 FPRINTF (write, ";}==========%s\n\n", comment);
 
 //{==============================================================================
@@ -27,16 +28,16 @@ class CodeGeneration
 
         int size_ram_;
 
-	size_t count_;
+        size_t count_;
 
-	std::string indent_;
-
-    void addIndent   ();
-    void subIndent   ();
-	void writeIndent (FILE* write);
+        void addIndent   (const int space);
+        void subIndent   (const int space);
+        void writeIndent (FILE* write);
 
     public:
         CodeGeneration (AstNode& root, FILE* write, const size_t func);
+
+        void Generate (AstNode& root, FILE* write);
 
         void CreateAsm                                         (AstNode* current, FILE* write);
         void give_Add_Sub_Mul_Div_Mod                          (AstNode* current, FILE* write, const char* command);
@@ -60,45 +61,49 @@ class CodeGeneration
 //}==============================================================================
 
 CodeGeneration :: CodeGeneration (AstNode& root, FILE* write, const size_t func):
-    jmp_      (func),
+    jmp_      (func + 1),
     size_ram_ (0),
-    count_    (4),
-    indent_   ()
+    count_    (0)
     {
-        jmp_++; //
-
-        FPRINTF (write, "call %d\n", 0);
-        FPRINTF (write, "eof\n\n");
-
-        for (size_t i = 0; i < root.size (); i++)
-        {
-            size_ram_ = 0;
-
-            CreateAsm (root[i], write);
-        }
+        Generate (root, write);
     }
 
 //===============================================================================
 
-void CodeGeneration :: addIndent ()
+void CodeGeneration :: Generate (AstNode& root, FILE* write)
 {
-    for (size_t i = 0; i < count_; i++)
-        indent_.push_back (' ');
+    const int number_of_main = 0;
+
+    FPRINTF (write, "call %d\n", number_of_main);
+    FPRINTF (write, "eof\n\n");
+
+    for (size_t i = 0; i < root.size (); i++)
+    {
+        size_ram_ = 0;
+
+        CreateAsm (root[i], write);
+    }
 }
 
 //===============================================================================
 
-void CodeGeneration :: subIndent ()
+void CodeGeneration :: addIndent (const int space)
 {
-    for (size_t i = 0; i < count_; i++)
-        indent_.pop_back ();
+    count_ += space;
+}
+
+//===============================================================================
+
+void CodeGeneration :: subIndent (const int space)
+{
+    count_ -= space;
 }
 
 //===============================================================================
 
 void CodeGeneration :: writeIndent (FILE* write)
 {
-    for (size_t i = 0; i < indent_.size (); i++)
+    for (size_t i = 0; i < count_; i++)
         fprintf (write, " ");
 }
 
