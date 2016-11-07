@@ -27,7 +27,7 @@ class Compiler
 
         AstNode root;
 
-        FILE* file_c;
+        FILE* file_source;
         FILE* file_asm;
 
         LogHTML file_log;
@@ -36,19 +36,21 @@ class Compiler
         Compiler& operator = (const Compiler& from);
 
     public:
-        Compiler (const std::string& name_c,
-                  const std::string& name_asm,
-                  const std::string& name_log,
-                  const std::string& name_dot,
-                  const std::string& name_graph,
-                  const std::string& name_ast);
+        Compiler (InputInformation& scan);
 
         ~Compiler ();
 
-        void Start (const std::string& name_dot, const std::string& name_graph, const std::string& name_ast);
+        void Start ();
 
-        void LogBegin (LogHTML& log);
-        void LogEnd (LogHTML& log, clock_t begin, clock_t end);
+        void Lexicial ();
+        void Preproc ();
+        void Syntax ();
+        void Semantic ();
+        void Optimize ();
+        void Generate ();
+
+        void LogBegin ();
+        void LogEnd (clock_t begin, clock_t end);
 
         void ReadTree  (const std::string& name_ast);
         void WriteTree (const std::string& name_ast);
@@ -56,76 +58,67 @@ class Compiler
 
 //}==============================================================================
 
-Compiler :: Compiler (const std::string& name_c,
-                      const std::string& name_asm,
-                      const std::string& name_log,
-                      const std::string& name_dot,
-                      const std::string& name_graph,
-                      const std::string& name_ast):
-    code       (),
-    root       ({ Block }),
-    file_c     (fopen (name_c.c_str (), "r")),
-    file_asm   (fopen (name_asm.c_str (), "w")),
-    file_log   (name_log.c_str ())
+Compiler :: Compiler (InputInformation& scan):
+    code        (),
+    root        ({ Block }),
+    file_source (fopen (scan.name_source.c_str (), "r")),
+    file_asm    (fopen (scan.name_asm.c_str (), "w")),
+    file_log    (scan.name_log.c_str ())
 {
-    Start (name_dot, name_graph, name_ast);
+    Start ();
 }
 
-void Compiler :: Start (const std::string& name_dot, const std::string& name_graph, const std::string& name_ast)
+void Compiler :: Start ()
 {
-    LogBegin (file_log);
+    LogBegin ();
 
     clock_t begin = clock ();
 
-    //ReadTree (name_ast);
-
-    LexicialAnalyzer lexicial_analyzer (file_c, code);
-    //Preprocessor          preprocessor (code, file_log);
-    SyntaxAnalyzer     syntax_analyzer (root, code, file_log);
-    //SemanticAnalyzer semantic_analyzer (root, file_log);
-    //Optimizer                optimizer (root);
-    CodeGeneration     code_generation (root, file_asm, 1);
-
-    RenderTree (root, name_dot, name_graph, false);
-
-    //WriteTree (name_ast);
+    Lexicial ();
+    Preproc ();
+    Syntax ();
+    Semantic ();
+    Optimize ();
+    Generate ();
 
     clock_t end = clock ();
 
-    LogEnd (file_log, begin, end);
+    LogEnd (begin, end);
+
+    RenderTree (root, "..//Files//AST.dot", "..//Files//AST.jpg", false);
 }
 
 Compiler :: ~Compiler ()
 {
-    fclose (file_c);
+    fclose (file_source);
     fclose (file_asm);
 }
 
-void Compiler :: LogBegin (LogHTML& log)
+void Compiler :: LogBegin ()
 {
-    log.setFontColor ("white");
-    log.setSize      (50);
-    log.setColor     ("blue");
+    file_log.setFontColor ("white");
+    file_log.setSize      (50);
+    file_log.setColor     ("blue");
 
-    log.setColor ("gray");
-    log.output ("DeerC %d.%d\n\n", 1, 0);
+    file_log.setColor ("gray");
+    file_log.output ("DeerC %d.%d\n\n", 1, 0);
 
-    log.setColor ("blue");
-    log.output ("========== Build started ==========\n");
+    file_log.setColor ("blue");
+    file_log.output ("========== Build started ==========\n");
 
-    log.setColor ("red");
+    file_log.setColor ("red");
 }
 
-void Compiler :: LogEnd (LogHTML& log, clock_t begin, clock_t end)
+void Compiler :: LogEnd (clock_t begin, clock_t end)
 {
-    log.setColor ("blue");
-    log.output ("========== Build finished ==========\n\n");
+    file_log.setColor ("blue");
+    file_log.output ("========== Build finished ==========\n\n");
 
-    log.setColor ("gray");
-    log.output ("Build started on: %f\n",   (float) begin / CLOCKS_PER_SEC);
-    log.output ("Build   ended on: %f\n\n", (float)   end / CLOCKS_PER_SEC);
+    file_log.setColor ("gray");
+    file_log.output ("Build started on: %f\n",   (float) begin / CLOCKS_PER_SEC);
+    file_log.output ("Build   ended on: %f\n\n", (float)   end / CLOCKS_PER_SEC);
 
-    log.out ();
+    file_log.out ();
 }
 
 void Compiler :: ReadTree (const std::string& name_ast)
@@ -146,6 +139,36 @@ void Compiler :: WriteTree (const std::string& name_ast)
     root.write (ast);
 
     fclose (ast);
+}
+
+void Compiler :: Lexicial ()
+{
+    LexicialAnalyzer lexicial_analyzer (file_source, code);
+}
+
+void Compiler :: Preproc ()
+{
+    //Preprocessor preprocessor (code, file_log);
+}
+
+void Compiler :: Syntax ()
+{
+    SyntaxAnalyzer syntax_analyzer (root, code, file_log);
+}
+
+void Compiler :: Semantic ()
+{
+    //SemanticAnalyzer semantic_analyzer (root, file_log);
+}
+
+void Compiler :: Optimize ()
+{
+    //Optimizer optimizer (root);
+}
+
+void Compiler :: Generate ()
+{
+    CodeGeneration code_generation (root, file_asm, 1);
 }
 
 #endif

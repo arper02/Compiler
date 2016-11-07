@@ -53,6 +53,7 @@ class Stream
 
     public:
         Stream ();
+        Stream (const Data_T* name, const size_t size);
         Stream (const std::vector <Data_T>& name);
         Stream (const std::vector <Data_T>& name, const size_t start);
         Stream (const Stream <Data_T>& from);
@@ -75,6 +76,7 @@ class Stream
         bool empty ();
 
         Data_T& back ();
+        Data_T& current ();
 
         size_t           place ();
         size_t           size  ();
@@ -96,6 +98,14 @@ template <typename Data_T>
 Stream <Data_T> :: Stream ():
     place_ (0),
     data_  ()
+    { OK_STREAM }
+
+//===============================================================================
+
+template <typename Data_T>
+Stream <Data_T> :: Stream (const Data_T* name, const size_t size):
+    place_ (0),
+    data_ (name, name + size)
     { OK_STREAM }
 
 //===============================================================================
@@ -320,6 +330,16 @@ Data_T& Stream <Data_T> :: back ()
 //===============================================================================
 
 template <typename Data_T>
+Data_T& Stream <Data_T> :: current ()
+{
+    OK_STREAM
+
+    return data_[place_];
+}
+
+//===============================================================================
+
+template <typename Data_T>
 size_t Stream <Data_T> :: place ()
 {
     OK_STREAM
@@ -375,7 +395,12 @@ void Stream <Data_T> :: dump ()
 
     for (size_t i = 0; i < data_.size (); i++)
     {
-        std::cout << "[" << i << "]" << " " << "=" << " " << "|" << data_[i] << "|\n";
+        std::cout << "[" << i << "]" << " " << "=" << " " << "|" << data_[i] << "|";
+
+        if (i == place_)
+            std::cout << " <";
+
+        std::cout << "\n";
     }
 
     printf ("==============================\n\n");
@@ -446,6 +471,9 @@ bool operator == (const Stream <Data_T>& to, const Stream <Data_T>& from);
 template <typename Data_T>
 bool operator == (const Stream <Data_T>& to, const std::vector <Data_T>& from);
 
+void CopyFile (Stream <char>& example, FILE* input);
+void GetLine (Stream <char>& example, const char delim);
+
 //}==============================================================================
 
 //===============================================================================
@@ -482,6 +510,26 @@ template <typename Data_T>
 bool operator == (const Stream <Data_T>& to, const std::vector <Data_T>& from)
 {
     return (to.data_ == from);
+}
+
+//===============================================================================
+
+void CopyFile (Stream <char>& example, FILE* input)
+{
+    for (char symbol = 0; fscanf (input, "%c", &symbol) != EOF;)
+        example.push_back (symbol);
+}
+
+//===============================================================================
+
+void GetLine (Stream <char>& example, const char delim)
+{
+    std::string data;
+    getline (std::cin, data, delim);
+
+    Stream <char> tmp (data.c_str (), data.size ());
+
+    example = tmp;
 }
 
 #endif /* STREAM_HPP_INCLUDED */
