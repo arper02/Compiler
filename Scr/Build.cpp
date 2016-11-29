@@ -21,7 +21,7 @@ int main (int argc, const char* argv[])
 
         Compiler compiler (scan);
 
-        //Assembler assembler (name_asm, name_byte);
+        Assembler assembler (scan.name_asm, scan.name_byte);
     }
     catch (std::exception& message)
     {
