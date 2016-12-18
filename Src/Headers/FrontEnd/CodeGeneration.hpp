@@ -111,20 +111,16 @@ void CodeGeneration :: writeIndent (FILE* write)
 
 void CodeGeneration :: CreateAsm (AstNode* current, FILE* write)
 {
-    #define DEER_0(id, name, word, fontcolor, color, fillcolor, shape, style, code) case id: { code break; }
-    #define DEER_1(id, name, word, fontcolor, color, fillcolor, shape, style, code) case id: { code break; }
-    #define DEER_2(id, name, word, fontcolor, color, fillcolor, shape, style, code) case id: { code break; }
+    #define DEER(id, name, word, code) case id: { code break; }
 
     switch (current -> key ().type)
     {
-        #include "CList.hpp"
+        #include "CList.inl"
 
         default: { std::cout << current -> key ().type << "\n"; throw "default: error"; }
     }
 
-    #undef DEER_0
-    #undef DEER_1
-    #undef DEER_2
+    #undef DEER
 }
 
 //===============================================================================

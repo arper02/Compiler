@@ -1,7 +1,12 @@
+#ifndef Input_hpp
+
+#define Input_hpp
+
 #include <iostream>
 #include <cstring>
 #include <map>
 #include "..//Libraries//Stream.hpp"
+#include "..//Libraries//Tools.hpp"
 
 class InputInformation
 {
@@ -93,7 +98,7 @@ InputInformation::InputInformation ():
 
 void InputInformation::space (Stream <char>& example)
 {
-    while (example.check () && is_space (example.current ()))
+    while (example.check () && IsSpace (example.current ()))
         example++;
 }
 
@@ -202,13 +207,13 @@ void InputInformation::parse (Stream <char>& info)
 {
     while (info.check ())
     {
-        if (is_space (info.current ()))
+        if (IsSpace (info.current ()))
             space (info);
 
-        else if (is_option (info.current ()))
+        else if (IsOption (info.current ()))
             option (info);
 
-        else if (is_file (info.current ()))
+        else if (IsFile (info.current ()))
         {
             std::pair <bool, std::string> result (file (info));
 
@@ -226,7 +231,7 @@ void InputInformation::parse (Stream <char>& info)
             }
         }
 
-        else if (is_comment (info.current ()))
+        else if (IsConfigComment (info.current ()))
             comment (info);
 
         else
@@ -237,3 +242,5 @@ void InputInformation::parse (Stream <char>& info)
         }
     }
 }
+
+#endif

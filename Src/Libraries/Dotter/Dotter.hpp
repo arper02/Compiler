@@ -24,7 +24,7 @@ namespace Dotter
         void PrintIndent (FILE* file, const size_t ind);
         void AddIndent   (size_t& ind);
         void SubIndent   (size_t& ind);
-        void Directory   (char* dir, size_t& dirSize);
+        void Directory   (char* dir, int& dirSize);
         void Expansion   (const std::string& name, std::string& type);
         void StrInsert   (char* to, const char* from, size_t& counter);
     }
@@ -61,7 +61,7 @@ void Dotter::Details::SubIndent (size_t& ind)
     ind -= Dotter::Indent;
 }
 
-void Dotter::Details::Directory (char* dir, size_t& dirSize)
+void Dotter::Details::Directory (char* dir, int& dirSize)
 {
     while (!getcwd (dir, dirSize))
     {

@@ -235,7 +235,7 @@ void Dotter::Digraph::render (const char* path, const bool show /* = true */)
 {
     close ();
 
-    size_t dirSize = 100;
+    int dirSize = 100;
     char* dir = new char[dirSize];
     Dotter::Details::Directory (dir, dirSize);
 

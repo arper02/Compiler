@@ -1,3 +1,7 @@
+#ifndef Tools_hpp
+
+#define Tools_hpp
+
 #include <bits/stdc++.h>
 
 bool IsSpace (const char symbol);
@@ -7,11 +11,12 @@ bool IsAlpha (const char symbol);
 bool IsExtraSymbol (const char symbol);
 bool IsOption (const char symbol);
 bool IsFile (const char symbol);
-bool IsComment (const char symbol);
+bool IsConfigComment (const char symbol);
 bool IsPreProc (const char symbol);
 bool IsQuotation (const char symbol);
 
-bool Search (std::map <std::string, int>& example, std::string& value, const int type, Stream <BoaToken>& code);
+template <typename T>
+bool Search (std::map <std::string, int>& example, std::string& value, const int type, Stream <T>& code);
 
 void ScanFile  (Stream <char>&   to, const std::string& name);
 void PrintFile (Stream <char>& from, const std::string& name);
@@ -51,7 +56,7 @@ bool IsFile (const char symbol)
     return symbol == '@';
 }
 
-bool IsComment (const char symbol)
+bool IsConfigComment (const char symbol)
 {
     return symbol == '#';
 }
@@ -66,7 +71,8 @@ bool IsQuotation (const char symbol)
     return symbol == '"';
 }
 
-bool Search (std::map <std::string, int>& example, std::string& value, const int type, Stream <BoaToken>& code)
+template <typename T>
+bool Search (std::map <std::string, int>& example, std::string& value, const int type, Stream <T>& code)
 {
     std::map <std::string, int>::iterator it = example.find (value);
 
@@ -101,7 +107,7 @@ void PrintFile (Stream <char>& from, const std::string& name)
 {
     std::ofstream to (name);
 
-    for (int i = 0; i < from.size (); i++)
+    for (size_t i = 0; i < from.size (); i++)
     {
         char symbol = 0;
         from >> symbol;
@@ -109,3 +115,5 @@ void PrintFile (Stream <char>& from, const std::string& name)
         to << symbol;
     }
 }
+
+#endif

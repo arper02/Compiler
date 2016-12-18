@@ -26,7 +26,7 @@ class LexicialAnalyzer
         #define DEER(id, name, word, code) { word, id },
 
         std::map <std::string, int> commands_ = {
-                                                    #include "CList.hpp"
+                                                    #include "CList.inl"
                                                 };
 
         #undef DEER

@@ -54,8 +54,7 @@ Token::Token (const int setType):
 
 Token::Token (const int setType, const int setValue):
     type  (setType),
-    value (setValue),
-    line  ()
+    value (setValue)
 {
 }
 
@@ -105,7 +104,7 @@ std::ostream& operator << (std::ostream& os, const Token& value)
 
 bool IsLexem (const Token& example, const int token)
 {
-    return (example.current ().type == token);
+    return (example.type == token);
 }
 
 void FillStream (Stream <Token>& from, Stream <Token>& to, const int delim)

@@ -1,14 +1,9 @@
-//Include
-//{==============================================================================
-
 #include <cstdio>
 #include <cstring>
 #include <iostream>
 #include "Headers//InputInformation.hpp"
 #include "Headers//Compiler.hpp"
-#include "Headers//Assembler.hpp"
-
-//}==============================================================================
+//#include "Headers//Assembler.hpp"
 
 void CmdLineInfo (InputInformation& scan);
 
@@ -19,9 +14,9 @@ int main (int argc, const char* argv[])
         InputInformation scan;
         CmdLineInfo (scan);
 
-        Compiler compiler (scan);
+        //Compiler compiler (scan);
 
-        Assembler assembler (scan);
+        //Assembler assembler (scan);
     }
     catch (std::exception& message)
     {
@@ -51,7 +46,7 @@ void CmdLineInfo (InputInformation& scan)
     scan.parse (cmd_line);
 }
 
-void write (FILE* bit)
+/*void write (FILE* bit)
 {
     #define BOA(id, params, name, word, comp, cpu) case id: { for (int j = 0; j < params; j++) { i++; fprintf (bit, "%d ", code_[i]); } break; }
 
@@ -68,4 +63,4 @@ void write (FILE* bit)
     }
 
     #undef BOA
-}
+}*/
