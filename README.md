@@ -1,34 +1,28 @@
 # Yet another C-like language (YACLL)
 
-klesomik (2016)
+## Task description
 
-## Цель и задачи работы
+The task was to develop a platform for translation ad execution of a high-level source code.
+To complete the task I needed to implement all stages of translation.
 
-Целью работы являлась разработка системы трансляции и исполнении программ на C-подобном языке программирования.
+## Stages of translation
 
-Данная задача содержала в себе несколько независимых задач.
-Это - разработка компилятора, разработка ассемблера и разработка виртуальной машины.
+Compiler development consists of several analyzers:
+* Lexicial alanyzer
+* Syntax analyzer
+* Semantics analyzer
+* Optimizer
+* Code generation
 
-Каждая из этих задач имела свои подзадачи.
+## Assembler
 
-## Стадии трансляции
+Right after the compiler generated from original source code an assembler code we need to generate bytecode for virtual processor.
 
-В разработку компилятора входило написание нескольких анализаторов входной программы:
+## Program executiom
 
-* Лексический анализатор
-* Синтаксический анализатор
-* Семантический анализатор
-* Оптимизатор
-* Кодогенератор
+To execute bytecode I developed a simple virtual machine which emulates a real CPU.
+Virtual machine has ***RAM***, a set of ***registers***, ***flags*** and a ***stack***.
 
-## Ассемблер
+## Results
 
-После того, как компилятор сгенерировал из исходной программы ее ассемблерный код в дело вступает модуль, отвечающий за генерацию байт-кода для виртуальной машины.
-
-## Исполнение программы
-
-Для исполнения байт-кода была разработана простейшая виртуальная машина, которая эмулирует работу настоящего процессора. Тут, как и в настоящем процессоре, имеются: ***оперативная память***, ***набор регистров***, ***два стека*** и ***флаги***.
-
-## Результаты
-
-В ходе работы над проектом было написано ~5 KLOC строк кода на языке C++.
+The project involved writing ~5 KLOC lines of C++ code.
