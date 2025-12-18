@@ -33,9 +33,13 @@
 
 ## Ссылки на дополнительные материалы по проекту
 
-[Презентация проекта](./docs/slides.pdf)
+[Слайды к презентации по проекту](./docs/slides.pdf)
 
-[Записки докладчика к презентации](./docs/speaker_notes.pdf)
+[Записки докладчика к слайдам](./docs/speaker_notes.pdf)
 
-[Демонстрация работы компилятора](./docs/project_demo.mp4)
+[Презентация проекта (видео)](./docs/presentation.mp4)
+
+[![Презентация проекта (видео)](./docs/presentation_thumbnail.jpg)](./docs/presentation.mp4)
+
+[Демонстрация работы компилятора (видео)](./docs/project_demo.mp4)
 
